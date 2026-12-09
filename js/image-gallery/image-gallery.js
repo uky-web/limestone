@@ -13,7 +13,6 @@ const fitCaption = ($c) => {
   const r = w / h;
   const captionWidth = (w < 300) ? '70vw' : w;
 
-
   $caption.css({
     maxWidth: captionWidth
   });
@@ -42,12 +41,15 @@ const image_gallery = () => {
     $grid.masonry('layout');
   });
 
-
   const $modals = $gallery.magnificPopup({
     delegate: '.image-gallery__popup-launcher',
     type: 'image',
     mainClass: 'mfp-fade',
     tLoading: 'Loading image #%curr%...',
+
+    // Preserve rendered HTML in gallery captions.
+    allowHTMLInTemplate: true,
+
     gallery: {
       enabled: true
     },
@@ -68,5 +70,4 @@ const image_gallery = () => {
     }
   });
 };
-
 //# sourceMappingURL=image-gallery.js.map
